@@ -13,7 +13,7 @@ Uses [Mapzen's](http://mapzen.com/tangrams/tangram) global [elevation service](h
 - Uncheck "auto-expose" to set min and max height levels manually.
 - Check "show lines" and "show labels" to see more map data.
 - Click "export" to open the current view as an image in a new tab - "Save As" to save the image to disk.
-- Import the resulting image as a "displacement map" in a 3D application to generate a 3D model of the terrain. ([Here's a tutorial for doing this in Blender.](https://github.com/tangrams/heightmapper/blob/master/exporting_to_blender.md))
+- Import the resulting image as a "displacement map" in a 3D application to generate a 3D model of the terrain.
 - The "z:x scale factor" describes how "high" the current view is, on the z-axis, in terms of how wide the current view is on the x-axis. Multiplying this scale factor by the width of a 3D mesh in units x will tell you how high in units z your mesh should be after displacement in order to be true-scale.
 - Press the "h" key to toggle UI visibility.
 
@@ -33,22 +33,23 @@ Uses [Mapzen's](http://mapzen.com/tangrams/tangram) global [elevation service](h
 - fix Render Multiplier issue when the view bounds exceeds the tile latitude limit.
 - **Super Extra Credit:** further export options including lat/lon bounding boxes, country/boundary masking using OSM vector tiles
 
-### To run locally:
+### Local development
 
-Start a web server in the repo's directory:
+1. Install Bun (https://bun.sh/) if it is not already available on your system.
+2. Build the browser bundle:
 
-    python -m SimpleHTTPServer 8000
-    
-If that doesn't work, try:
+   ```bash
+   bun run build
+   ```
 
-    python -m http.server 8000
+   Use `bun run build --watch` during development to keep the bundle up to date.
 
-If running this produces CORS errors on your local machine, try:
+3. Start the Hono server (defaults to port 3000):
 
-    python run-server.py
+   ```bash
+   bun run serve
+   ```
 
-or
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-    python3 run-server.py (on mac)
-    
-Then navigate to: [http://localhost:8000](http://localhost:8000)
+The server runtime ships with a lightweight, vendored Hono-compatible router (see `vendor/hono`) so the project can run without external Python tooling or package installations.

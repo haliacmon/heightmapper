@@ -1,0 +1,9 @@
+{
+  "name": "heightmapper",
+  "type": "module",
+  "scripts": {
+    "build": "bun build ./src/client/main.ts --outdir ./public/assets --target browser --format esm",
+    "serve": "bun run src/server/index.ts",
+    "dev": "bun --watch src/server/index.ts"
+  }
+}
